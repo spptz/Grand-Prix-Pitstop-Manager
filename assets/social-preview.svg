@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Grand Prix PitStop Manager</title>
+  <desc id="desc">Simulação de estratégia de corrida em C# e .NET: telemetria volta a volta, desgaste de pneus e chamada para o box.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050507"/>
+      <stop offset="0.6" stop-color="#0e0e13"/>
+      <stop offset="1" stop-color="#1a1a22"/>
+    </linearGradient>
+    <radialGradient id="glowRed" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e63946" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#e63946" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassShine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#26262f"/>
+      <stop offset="1" stop-color="#0a0a0e"/>
+    </linearGradient>
+    <pattern id="checker" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#ffffff"/>
+      <rect x="12" y="12" width="12" height="12" fill="#ffffff"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="15" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+    <!-- Logo mark (same as assets/logo.svg), 512x512 -->
+    <g id="logo">
+      <rect width="512" height="512" rx="120" fill="url(#logoBg)"/>
+      <rect x="4" y="4" width="504" height="504" rx="116" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="8"/>
+      <rect x="226" y="58" width="60" height="34" rx="10" fill="#e63946"/>
+      <rect x="246" y="88" width="20" height="20" fill="#e63946"/>
+      <circle cx="256" cy="282" r="168" fill="#111116"/>
+      <circle cx="256" cy="282" r="154" fill="none" stroke="#34343f" stroke-width="22" stroke-dasharray="18 14"/>
+      <circle cx="256" cy="282" r="118" fill="none" stroke="#e63946" stroke-width="18"/>
+      <circle cx="256" cy="282" r="94" fill="#1d1d25"/>
+      <g stroke="#ffffff" stroke-opacity="0.55" stroke-width="10" stroke-linecap="round">
+        <line x1="256" y1="204" x2="256" y2="222"/>
+        <line x1="334" y1="282" x2="316" y2="282"/>
+        <line x1="256" y1="360" x2="256" y2="342"/>
+        <line x1="178" y1="282" x2="196" y2="282"/>
+      </g>
+      <line x1="256" y1="282" x2="304" y2="232" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+      <circle cx="256" cy="282" r="16" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <circle cx="980" cy="320" r="420" fill="url(#glowRed)"/>
+  <!-- Racing stripes -->
+  <g transform="skewX(-24)">
+    <rect x="760" y="0" width="34" height="640" fill="#e63946" fill-opacity="0.16"/>
+    <rect x="808" y="0" width="12" height="640" fill="#e63946" fill-opacity="0.10"/>
+  </g>
+  <!-- Faint checkered flag corner -->
+  <rect x="0" y="568" width="216" height="72" fill="url(#checker)" opacity="0.05"/>
+
+  <g font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Left: logo + title block -->
+    <use href="#logo" transform="translate(96 112) scale(0.171875)"/>
+    <text x="92" y="292" font-size="68" font-weight="800" font-style="italic" fill="#f4f4f6">Grand Prix</text>
+    <text x="92" y="368" font-size="68" font-weight="800" font-style="italic" fill="#e63946">PitStop Manager</text>
+    <text x="96" y="420" font-size="23" fill="#b4b4c4">Telemetria volta a volta, desgaste de pneus</text>
+    <text x="96" y="452" font-size="23" fill="#b4b4c4">e a hora certa de ir para o box.</text>
+
+    <g font-size="16" font-weight="600" fill="#e8e8ee">
+      <rect x="96" y="490" width="80" height="36" rx="18" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="136" y="514" text-anchor="middle">C# 12</text>
+      <rect x="188" y="490" width="86" height="36" rx="18" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="231" y="514" text-anchor="middle">.NET 8</text>
+      <rect x="286" y="490" width="70" height="36" rx="18" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="321" y="514" text-anchor="middle">POO</text>
+      <rect x="368" y="490" width="132" height="36" rx="18" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="434" y="514" text-anchor="middle">Console App</text>
+    </g>
+
+    <g transform="translate(20 140)">
+    <!-- Right: telemetry card -->
+    <g filter="url(#shadow)">
+      <rect x="720" y="48" width="480" height="264" rx="18" fill="#101015" fill-opacity="0.82"/>
+    </g>
+    <rect x="720" y="48" width="480" height="264" rx="18" fill="url(#glassShine)" stroke="#ffffff" stroke-opacity="0.14"/>
+
+    <text x="752" y="85" font-size="13" font-weight="700" letter-spacing="2" fill="#9a9aa8">VOLTA 24/25</text>
+    <rect x="1036" y="66" width="132" height="27" rx="13.5" fill="#ffd23f"/>
+    <text x="1102" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#111116">BOX, BOX, BOX!</text>
+    <line x1="752" y1="108" x2="1168" y2="108" stroke="#ffffff" stroke-opacity="0.1"/>
+
+    <!-- Tire (soft compound) -->
+    <circle cx="800" cy="182" r="46" fill="#111116" stroke="#2c2c36" stroke-width="3"/>
+    <circle cx="800" cy="182" r="41" fill="none" stroke="#34343f" stroke-width="8" stroke-dasharray="7 5"/>
+    <circle cx="800" cy="182" r="30" fill="none" stroke="#e63946" stroke-width="6"/>
+    <circle cx="800" cy="182" r="19" fill="#23232b"/>
+    <circle cx="800" cy="182" r="5" fill="#9a9aa8"/>
+    <text x="800" y="252" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="2" fill="#e63946">MACIO</text>
+
+    <!-- Tire wear -->
+    <text x="880" y="146" font-size="13" fill="#b4b4c4">Desgaste do pneu</text>
+    <text x="1168" y="146" text-anchor="end" font-size="15" font-weight="700" fill="#e63946">72,0%</text>
+    <rect x="880" y="156" width="288" height="10" rx="5" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="880" y="156" width="207" height="10" rx="5" fill="#e63946"/>
+    <line x1="1082" y1="151" x2="1082" y2="171" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="3 2"/>
+    <text x="1082" y="186" text-anchor="middle" font-size="10" fill="#9a9aa8">limite 70%</text>
+
+    <!-- Fuel -->
+    <text x="880" y="214" font-size="13" fill="#b4b4c4">Combustível</text>
+    <text x="1168" y="214" text-anchor="end" font-size="15" font-weight="700" fill="#22d3ee">16,0 L</text>
+    <rect x="880" y="224" width="288" height="10" rx="5" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="880" y="224" width="46" height="10" rx="5" fill="#22d3ee"/>
+    <line x1="909" y1="219" x2="909" y2="239" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="3 2"/>
+    <text x="909" y="254" text-anchor="middle" font-size="10" fill="#9a9aa8">mín. 10 L</text>
+
+    <line x1="752" y1="268" x2="1168" y2="268" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="752" y="294" font-size="14" font-weight="600" fill="#4ade80">✓ Pit stop em 2,347 s · retorno com pneus DUROS</text>
+    </g>
+  </g>
+</svg>
