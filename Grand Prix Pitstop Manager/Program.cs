@@ -4,6 +4,7 @@ using GrandPrixManager.Services;
 using GrandPrixManager.Enums;
 
 // Configurações iniciais da corrida
+Console.OutputEncoding = System.Text.Encoding.UTF8; // Exibe os emojis corretamente no console do Windows
 Console.Title = "Grand Prix PitStop Manager - Simulação";
 Console.ForegroundColor = ConsoleColor.Cyan;
 Console.WriteLine("====================================================");
