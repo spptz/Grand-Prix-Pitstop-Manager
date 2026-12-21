@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Grand Prix PitStop Manager: simulação de estratégia de corrida em C# e .NET" width="100%">
+  <img src="assets/banner.svg" alt="Grand Prix PitStop Manager: race strategy simulation in C# and .NET" width="100%">
 </p>
 
 # 🏎️ Grand Prix PitStop Manager
@@ -8,45 +8,47 @@
 ![.NET](https://img.shields.io/badge/.NET-8-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![Console App](https://img.shields.io/badge/Console_App-1b1b22?style=for-the-badge&logo=windowsterminal&logoColor=white)
 
-## 📌 Sobre o projeto
+## 📌 About the Project
 
-Simulação, no console, da estratégia de pit stop de uma corrida de Fórmula 1. A cada volta o sistema mostra a telemetria do carro (pneu, desgaste e combustível) e um "engenheiro de pista" decide o momento certo de chamar o piloto para o box.
+A console simulation of pit stop strategy in a Formula 1 race. Every lap, the system shows the car's telemetry (tire compound, tire wear and fuel), and a "race engineer" decides the right moment to call the driver into the pits.
 
-O foco do projeto é aplicar **Programação Orientada a Objetos em C#**: entidades, regras de negócio e tipos ficam separados em camadas, cada uma com uma única responsabilidade.
+The goal of the project is to apply **Object-Oriented Programming in C#**: entities, business rules and types live in separate layers, each with a single responsibility.
 
-## 🚀 Funcionalidades
+## 🚀 Features
 
-- **Telemetria volta a volta:** composto do pneu, desgaste acumulado e combustível restante a cada volta.
-- **Sugestão automática de pit stop:** o engenheiro chama o box quando o pneu ou o combustível passam do limite.
-- **Simulação da parada:** troca de pneus, reabastecimento e tempo de parada com variação aleatória.
-- **Três compostos de pneu:** macio, médio e duro, cada um com uma taxa de desgaste diferente.
-- **Saída colorida no console:** alertas, paradas e bandeirada em cores diferentes.
+- **Lap-by-lap telemetry:** tire compound, accumulated wear and remaining fuel on every lap.
+- **Automatic pit stop call:** the engineer calls the driver in when tire wear or fuel crosses a limit.
+- **Pit stop simulation:** tire change, refueling and a stop time with random variation.
+- **Three tire compounds:** soft, medium and hard, each with its own wear rate.
+- **Colored console output:** warnings, pit stops and the checkered flag each get their own color.
 
-## 🧮 Como a estratégia funciona
+## 🧮 How the Strategy Works
 
-**Desgaste do pneu.** Cada composto desgasta em um ritmo diferente:
+**Tire wear.** Each compound wears at a different rate:
 
 ```
-desgaste = voltas no pneu × (4 − valor do composto)
+wear = laps on the tire × (4 − compound value)
 ```
 
-| Composto | Valor no enum | Desgaste por volta |
+| Compound | Enum value | Wear per lap |
 |---|:---:|:---:|
-| Macio | 1 | 3% |
-| Médio | 2 | 2% |
-| Duro  | 3 | 1% |
+| Soft (`Macio`)   | 1 | 3% |
+| Medium (`Medio`) | 2 | 2% |
+| Hard (`Duro`)    | 3 | 1% |
 
-**Combustível.** O carro larga com 100 L e consome 3,5 L por volta.
+**Fuel.** The car starts with 100 L and burns 3.5 L per lap.
 
-**Quando ir para o box.** O engenheiro chama a parada quando **o desgaste passa de 70%** ou **o combustível fica abaixo de 10 L**.
+**When to pit.** The engineer calls the stop when **tire wear goes above 70%** or **fuel drops below 10 L**.
 
-**Tempo de parada.** Um tempo fixo de 2 s mais uma variação aleatória de até 1,5 s, que representa o fator humano da equipe:
+**Pit stop time.** A fixed 2 s plus a random delay of up to 1.5 s, representing the human factor of the pit crew:
 
-$$T_{parada} = 2 + r, \quad r \in [0;\ 1{,}5)$$
+$$T_{stop} = 2 + r, \quad r \in [0,\ 1.5)$$
 
-Na simulação padrão (25 voltas, largando com pneus macios), o desgaste chega a 72% na volta 24. O piloto vai para o box, volta com pneus duros e termina a prova.
+In the default race (25 laps, starting on soft tires), wear reaches 72% on lap 24. The driver pits, comes back out on hard tires and finishes the race.
 
-## 🖥️ Exemplo de saída
+## 🖥️ Sample Output
+
+The console output is in Portuguese:
 
 ```text
 ====================================================
@@ -68,25 +70,25 @@ Na simulação padrão (25 voltas, largando com pneus macios), o desgaste chega 
 🏆 BANDEIRA QUADRICULADA! Parabéns, Lucas Erick, excelente estratégia!
 ```
 
-O tempo do pit stop muda a cada execução.
+The pit stop time changes on every run.
 
-## 📂 Estrutura do projeto
+## 📂 Project Structure
 
 ```
 Grand Prix Pitstop Manager/
 ├── Enums/
-│   └── CompostoPneu.cs        # Compostos de pneu: Macio, Medio e Duro
+│   └── CompostoPneu.cs        # Tire compounds: Macio (soft), Medio (medium), Duro (hard)
 ├── Models/
-│   └── Carro.cs               # Estado do carro e cálculo de desgaste
+│   └── Carro.cs               # Car state and tire wear calculation
 ├── Services/
-│   └── PitStopManager.cs      # Regra de parada e simulação do pit stop
-├── Program.cs                 # Loop da corrida e saída no console
+│   └── PitStopManager.cs      # Pit call rule and pit stop simulation
+├── Program.cs                 # Race loop and console output
 └── GrandPrixPitstopManager.csproj
 ```
 
-## ▶️ Como executar
+## ▶️ How to Run
 
-**Pré-requisito:** [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+**Prerequisite:** [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 
 ```bash
 git clone https://github.com/spptz/Grand-Prix-Pitstop-Manager.git
@@ -94,18 +96,18 @@ cd "Grand-Prix-Pitstop-Manager/Grand Prix Pitstop Manager"
 dotnet run
 ```
 
-## 🛠️ Tecnologias
+## 🛠️ Technologies
 
-- **C# 12** e **.NET 8**
-- **Programação Orientada a Objetos** (Models, Services e Enums)
-- **Aplicação de console** com saída colorida
+- **C# 12** and **.NET 8**
+- **Object-Oriented Programming** (Models, Services and Enums)
+- **Console application** with colored output
 
-## 👨‍💻 Autor
+## 👨‍💻 Author
 
 **Lucas Erick**
 
-- 🎓 Estudante de Engenharia de Software na PUC Minas
-- 💻 Desenvolvedor focado em C#, Java e .NET
-- 🏁 Entusiasta de Fórmula 1 e inovação tecnológica
+- 🎓 Software Engineering student at PUC Minas
+- 💻 Developer focused on C#, Java and .NET
+- 🏁 Formula 1 and tech innovation enthusiast
 
-[Portfólio](https://spptz.github.io/lucaserick.github.io/) · [GitHub](https://github.com/spptz)
+[Portfolio](https://spptz.github.io/lucaserick.github.io/) · [GitHub](https://github.com/spptz)
